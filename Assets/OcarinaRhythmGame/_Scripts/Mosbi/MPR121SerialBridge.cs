@@ -24,9 +24,9 @@ y EstaPresionado().
 */
 public class MPR121SerialBridge : MonoBehaviour
 {
-  
+
     // CONFIGURACIÓN VISIBLE EN EL INSPECTOR
-  
+
 
     [Header("Conexión con Arduino")]
 
@@ -43,7 +43,7 @@ public class MPR121SerialBridge : MonoBehaviour
     [Range(1, 12)]
     public int cantidadCarriles = 4;
     // OBJETOS PARA ABRIR Y LEER EL PUERTO SERIAL
- 
+
 
     // SerialPort representa una conexión serial de la computadora.
     // A través de este objeto Unity abre, lee y cierra el puerto COM.
@@ -82,11 +82,11 @@ public class MPR121SerialBridge : MonoBehaviour
     {
         AbrirPuerto();
     }
-    
+
     // AbrirPuerto()
     // Crea y abre la conexión serial. Si la apertura funciona, inicia el hilo
     // que estará leyendo mensajes del Arduino.
- 
+
     private void AbrirPuerto()
     {
         try
@@ -132,7 +132,7 @@ public class MPR121SerialBridge : MonoBehaviour
             leyendo = false;
 
             // Debug.LogError escribe un mensaje rojo en la consola de Unity.
-            Debug.LogError( "No se pudo abrir " + nombrePuerto +
+            Debug.LogError("No se pudo abrir " + nombrePuerto +
                 ". Detalle: " + error.Message);
         }
     }
@@ -189,7 +189,7 @@ public class MPR121SerialBridge : MonoBehaviour
                 leyendo = false;
             }
         }
-    }   
+    }
     // Unity llama a Update() una vez por cada frame del juego.
     // Aquí se limpian los toques del frame anterior y se procesan los mensajes
     // que hayan llegado desde Arduino.
@@ -199,7 +199,7 @@ public class MPR121SerialBridge : MonoBehaviour
         // Array.Clear() llena el arreglo con false desde la posición 0
         // hasta el final. Así un toque no queda marcado indefinidamente:
         // debe recibirse un nuevo mensaje T para volver a marcarlo.
-        Array.Clear( presionadoEsteFrame, 0, presionadoEsteFrame.Length);
+        Array.Clear(presionadoEsteFrame, 0, presionadoEsteFrame.Length);
 
         // TryDequeue() intenta sacar el mensaje más antiguo de la cola.
         // Devuelve true si encontró y retiró un mensaje; devuelve false si está vacía.
@@ -210,7 +210,7 @@ public class MPR121SerialBridge : MonoBehaviour
             ProcesarMensaje(mensaje);
         }
     }
-  
+
     // ProcesarMensaje(mensaje)
     // Interpreta una línea del Arduino, por ejemplo "T,0" o "R,0".
     // También reconoce los mensajes iniciales READY y ERROR_MPR121.
@@ -269,11 +269,11 @@ public class MPR121SerialBridge : MonoBehaviour
         // Con cantidadCarriles = 4, son válidos 0, 1, 2 y 3.
         if (carril < 0 || carril >= cantidadCarriles)
         {
-            Debug.LogWarning( "Se recibió el carril " + carril +
-                ", pero cantidadCarriles es " + cantidadCarriles + "." );
+            Debug.LogWarning("Se recibió el carril " + carril +
+                ", pero cantidadCarriles es " + cantidadCarriles + ".");
             return;
         }
-               
+
         // MENSAJE T: SE DETECTÓ UN TOQUE NUEVO
 
         if (partes[0] == "T")
@@ -286,23 +286,7 @@ public class MPR121SerialBridge : MonoBehaviour
             // Esta marca solo se quitará cuando llegue el mensaje R,carril.
             siguePresionado[carril] = true;
 
-            //Debug.Log("Toque recibido en el carril " + carril);
-            //int colorID = carril % 4;
-            switch (carril)
-            {
-                case 0:
-                    Debug.Log("Rojo tocado");
-                    break;
-                case 1:
-                    Debug.Log("Verde tocado");
-                    break;
-                case 2:
-                    Debug.Log("Amarillo tocado");
-                    break;
-                case 3:
-                    Debug.Log("Azul tocado");
-                    break;
-            }
+            Debug.Log("Toque recibido en el carril " + carril);
             return;
         }
 
@@ -404,7 +388,7 @@ public class MPR121SerialBridge : MonoBehaviour
             if (!hiloTermino)
             {
                 Debug.LogWarning(
-                    "El hilo lector sigue activo después de esperar 500 ms."   );
+                    "El hilo lector sigue activo después de esperar 500 ms.");
             }
         }
         // Dispose() libera los recursos internos asociados al objeto SerialPort.
