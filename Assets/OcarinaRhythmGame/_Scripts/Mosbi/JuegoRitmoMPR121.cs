@@ -95,10 +95,12 @@ public class JuegoRitmoMPR121 : MonoBehaviour
     // 0.95 equivale aproximadamente a 242 en la escala de 0 a 255.
     private readonly Color[] coloresCarril =
     {
-        new Color(0.95f, 0.15f, 0.15f), // Carril 0: rojo
-        new Color(0.15f, 0.75f, 0.25f), // Carril 1: verde
-        new Color(0.95f, 0.80f, 0.10f), // Carril 2: amarillo
-        new Color(0.15f, 0.45f, 0.95f)  // Carril 3: azul
+        new Color(0.95f, 0.15f, 0.15f),
+        new Color(0.15f, 0.75f, 0.25f),
+        new Color(0.95f, 0.80f, 0.10f),
+        new Color(0.15f, 0.45f, 0.95f),
+        new Color(0.95f, 0.70f, 0.10f),
+        new Color(0.80f, 0.10f, 0.95f)
     };
 
     /// <summary>
