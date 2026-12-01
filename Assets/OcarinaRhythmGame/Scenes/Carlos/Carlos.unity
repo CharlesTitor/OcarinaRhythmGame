@@ -640,7 +640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MPR121SerialBridge
   nombrePuerto: COM5
   velocidad: 115200
-  cantidadCarriles: 4
+  cantidadCarriles: 6
 --- !u!4 &1391992575
 Transform:
   m_ObjectHideFlags: 0
@@ -675,7 +675,7 @@ MonoBehaviour:
   segundosEntreNotas: 1.2
   margenAcierto: 0.35
   tamanoNota: 0.65
-  textoPuntuacion: {fileID: 537731121}
+  textoPuntuacion: {fileID: 0}
   puntosPorAcierto: 100
   puntuacion: 0
 --- !u!1 &1799962032
