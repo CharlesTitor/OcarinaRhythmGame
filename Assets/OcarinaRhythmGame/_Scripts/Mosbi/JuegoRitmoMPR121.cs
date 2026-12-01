@@ -88,7 +88,9 @@ public class JuegoRitmoMPR121 : MonoBehaviour
         new Color(0.95f, 0.15f, 0.15f),
         new Color(0.15f, 0.75f, 0.25f),
         new Color(0.95f, 0.80f, 0.10f),
-        new Color(0.15f, 0.45f, 0.95f)
+        new Color(0.15f, 0.45f, 0.95f),
+        new Color(0.95f, 0.70f, 0.10f),
+        new Color(0.80f, 0.10f, 0.95f)
     };
 
     /// <summary>
