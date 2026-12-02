@@ -813,7 +813,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7789b31008a7f0c43a3d95e3e9257856, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MPR121SerialBridge
-  nombrePuerto: COM8
+  nombrePuerto: COM6
   velocidad: 115200
   cantidadCarriles: 6
 --- !u!4 &1391992575

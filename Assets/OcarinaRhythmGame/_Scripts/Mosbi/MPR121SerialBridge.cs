@@ -31,7 +31,7 @@ public class MPR121SerialBridge : MonoBehaviour
     [Header("Conexión con Arduino")]
 
     [Tooltip("Puerto COM de Arduino, por ejemplo COM3 o COM6.")]
-    public string nombrePuerto = "COM3";
+    public string nombrePuerto = "COM6";
 
     [Tooltip("Debe coincidir con Serial.begin() en el programa de Arduino.")]
     public int velocidad = 115200;
@@ -41,7 +41,7 @@ public class MPR121SerialBridge : MonoBehaviour
     [Tooltip("Cantidad de botones configurados en Arduino. " +
         "Si la lista de Arduino tiene cuatro entradas, escribe 4.")]
     [Range(1, 12)]
-    public int cantidadCarriles = 4;
+    public int cantidadCarriles = 6;
     // OBJETOS PARA ABRIR Y LEER EL PUERTO SERIAL
  
 

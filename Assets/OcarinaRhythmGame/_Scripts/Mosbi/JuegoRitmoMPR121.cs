@@ -370,7 +370,7 @@ public class JuegoRitmoMPR121 : MonoBehaviour
 
             if (yNota < posicionLineaAciertoY - margenAcierto)
             {
-                Debug.Log("FALLO: se perdió la nota del carril " + nota.carril + ".");
+                //Debug.Log("FALLO: se perdió la nota del carril " + nota.carril + ".");
                 Destroy(nota.objeto);
                 notasActivas.RemoveAt(indice);
 
@@ -443,12 +443,12 @@ public class JuegoRitmoMPR121 : MonoBehaviour
                 (float)totalAciertos / notasEvaluadas * 100f;
         }
 
-        Debug.Log(
+        /*Debug.Log(
             "Porcentaje de aciertos: " +
             porcentajeAcierto.ToString("F1") +
             "% (" + totalAciertos + " aciertos de " +
             notasEvaluadas + " notas evaluadas)."
-        );
+        );*/
         ActualizarTextoPantalla();
     }
 
