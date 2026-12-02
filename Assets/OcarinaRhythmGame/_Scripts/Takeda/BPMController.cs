@@ -7,7 +7,7 @@ public class BPMController : MonoBehaviour
     [SerializeField] private float _bpm;
 
 
-    void Start()
+    void Update()
     {
         float perSecond=_bpm / 60;
         float margin = 1 / perSecond;

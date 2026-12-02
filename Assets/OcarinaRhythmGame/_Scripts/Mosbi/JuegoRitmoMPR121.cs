@@ -165,7 +165,7 @@ public class JuegoRitmoMPR121 : MonoBehaviour
         CrearPista();
 
         // La primera nota aparece 1.5 segundos después de iniciar la escena.
-        tiempoSiguienteNota = Time.time + 1.5f;
+        tiempoSiguienteNota = Time.time + tiempoSiguienteNota*4;
 
         // Reinicia las estadísticas al comenzar una partida.
         totalAciertos = 0;
